@@ -55,6 +55,18 @@
   th{font-size:13px;color:var(--mute);font-weight:600}
   .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:#eef7f1;color:var(--ok);font-weight:600}
   .tag.todo{background:#f3f1ea;color:var(--mute)}
+  .exgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .ex{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .ex svg{display:block;width:100%;height:auto;background:#fdfdfb;border-bottom:1px solid var(--line)}
+  .ex .body{padding:14px 16px 16px;font-size:14.5px}
+  .ex .kind{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+  .ex .q{font-weight:600;margin-bottom:10px}
+  .ans{border-radius:8px;padding:8px 10px;margin-top:6px}
+  .ans.right{background:#eef7f1}
+  .ans.wrong{background:#fff4ee}
+  .ans b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  .ans.right b{color:var(--ok)} .ans.wrong b{color:var(--warn)}
+  .flow svg{width:100%;height:auto;display:block}
   footer{max-width:1000px;margin:0 auto;padding:20px 24px 50px;color:var(--mute);font-size:13px}
 </style>
 </head>
@@ -63,11 +75,12 @@
 <header>
   <h1>SITEREAD to Anthropic Fellows</h1>
   <p class="sub">Build a test of whether AI can read real site and civil drawings, written and graded by a licensed landscape architect. Use it as the project for the Anthropic Fellows Program, Reinforcement Learning workstream.</p>
-  <p class="ver">v2.0 · 8 Dec 2026</p>
+  <p class="ver">v2.1 · 8 Dec 2026</p>
 </header>
 
 <nav><div>
   <a href="#project">The project</a>
+  <a href="#examples">Examples</a>
   <a href="#status">Where it stands</a>
   <a href="#paths">Three paths</a>
   <a href="#timeline">Timeline</a>
@@ -98,6 +111,195 @@
     <tr><td>7</td><td><b>Takeoff</b> (later)</td><td>Quantities of sod, mulch and edging for Area B.</td><td>Numbers within tolerance</td></tr>
   </table>
   <p style="color:var(--mute);font-size:14px">Types 1 to 5 grade automatically, so scores are not a matter of opinion.</p>
+</section>
+
+<section id="examples">
+  <h2>What it looks like</h2>
+  <p>Every question works the same way: a real drawing, a question, the answer a licensed professional can defend, and a check of what the AI said.</p>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d1d1b"/></marker>
+      <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c96442"/></marker>
+      <marker id="tick" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M2,8 L8,2" stroke="#1d1d1b" stroke-width="1.4"/></marker>
+      <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#cfcac0" stroke-width="1.2"/></pattern>
+      <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#c9c4b8"/></pattern>
+    </defs>
+  </svg>
+
+  <div class="flow card" style="margin:16px 0 22px">
+    <svg viewBox="0 0 960 120" role="img" aria-label="How one question flows">
+      <g font-family="Segoe UI, sans-serif" text-anchor="middle">
+        <g><rect x="2" y="20" width="140" height="72" rx="10" fill="#fff" stroke="#1d1d1b"/><text x="72" y="50" font-size="15" font-weight="700">Real drawing</text><text x="72" y="72" font-size="12.5" fill="#6b6a65">site or civil sheet</text></g>
+        <g><rect x="166" y="20" width="140" height="72" rx="10" fill="#fff" stroke="#1d1d1b"/><text x="236" y="50" font-size="15" font-weight="700">Question + key</text><text x="236" y="72" font-size="12.5" fill="#6b6a65">written by Dan</text></g>
+        <g><rect x="330" y="20" width="140" height="72" rx="10" fill="#fff" stroke="#1d1d1b"/><text x="400" y="50" font-size="15" font-weight="700">AI answers</text><text x="400" y="72" font-size="12.5" fill="#6b6a65">Claude, ChatGPT, Gemini</text></g>
+        <g><rect x="494" y="20" width="140" height="72" rx="10" fill="#fff" stroke="#1d1d1b"/><text x="564" y="50" font-size="15" font-weight="700">Score</text><text x="564" y="72" font-size="12.5" fill="#6b6a65">right, partly, wrong</text></g>
+        <g><rect x="658" y="20" width="140" height="72" rx="10" fill="#fff4ee" stroke="#c96442"/><text x="728" y="50" font-size="15" font-weight="700">Why it failed</text><text x="728" y="72" font-size="12.5" fill="#6b6a65">Dan's expert read</text></g>
+        <g><rect x="822" y="20" width="136" height="72" rx="10" fill="#eef7f1" stroke="#2f7d4f"/><text x="890" y="50" font-size="15" font-weight="700">Training signal</text><text x="890" y="72" font-size="12.5" fill="#6b6a65">tests and data for labs</text></g>
+        <g stroke="#1d1d1b" stroke-width="1.6" marker-end="url(#arr)"><line x1="144" y1="56" x2="163" y2="56"/><line x1="308" y1="56" x2="327" y2="56"/><line x1="472" y1="56" x2="491" y2="56"/><line x1="636" y1="56" x2="655" y2="56"/><line x1="800" y1="56" x2="819" y2="56"/></g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="exgrid">
+
+    <!-- 1 Short-form elevations -->
+    <div class="ex">
+      <svg viewBox="0 0 360 220" role="img" aria-label="Grading sheet with short-form spot elevation">
+        <g font-family="Consolas, monospace" fill="#1d1d1b">
+          <path d="M0,46 C90,26 190,62 360,34" fill="none" stroke="#8d887e" stroke-width="1.2" stroke-dasharray="7 4"/>
+          <path d="M0,108 C100,88 210,128 360,96" fill="none" stroke="#3b3a36" stroke-width="2"/>
+          <path d="M0,168 C100,148 220,182 360,156" fill="none" stroke="#8d887e" stroke-width="1.2" stroke-dasharray="7 4"/>
+          <rect x="302" y="22" width="40" height="16" fill="#fdfdfb"/><text x="306" y="34" font-size="12" font-style="italic">5317</text>
+          <rect x="302" y="88" width="40" height="16" fill="#fdfdfb"/><text x="306" y="100" font-size="13" font-weight="700" font-style="italic">5316</text>
+          <rect x="302" y="148" width="40" height="16" fill="#fdfdfb"/><text x="306" y="160" font-size="12" font-style="italic">5315</text>
+          <path d="M164,74 h14 M171,67 v14" stroke="#c96442" stroke-width="2"/>
+          <text x="182" y="72" font-size="14" font-weight="700" fill="#c96442">HP</text>
+          <text x="182" y="88" font-size="14" font-weight="700" fill="#c96442">16.10</text>
+          <text x="12" y="208" font-size="11" fill="#6b6a65">GRADING ENLARGEMENT   SCALE 1"=20'</text>
+        </g>
+      </svg>
+      <div class="body">
+        <div class="kind">Read · hidden convention</div>
+        <div class="q">What is the real elevation of the high point marked "HP 16.10"?</div>
+        <div class="ans right"><b>Right answer</b>5,316.10 ft. The contours show the site sits between 5,315 and 5,317, so "16.10" is shorthand for 5,316.10.</div>
+        <div class="ans wrong"><b>Likely AI mistake</b>"16.10 ft." It reads the label and ignores what the contours say.</div>
+      </div>
+    </div>
+
+    <!-- 2 Note changes the number -->
+    <div class="ex">
+      <svg viewBox="0 0 360 220" role="img" aria-label="Parking curb with bottom of curb spot and a sheet note">
+        <g font-family="Consolas, monospace" fill="#1d1d1b">
+          <rect x="14" y="10" width="332" height="40" fill="#fff" stroke="#3b3a36"/>
+          <text x="22" y="26" font-size="10.5">NOTE 1: SPOTS AT CURB ARE BOTTOM OF CURB (BC).</text>
+          <text x="22" y="42" font-size="10.5">TOP OF CURB (TC) = BC + 6 IN.</text>
+          <rect x="0" y="62" width="360" height="46" fill="url(#dots)"/>
+          <text x="20" y="90" font-size="11" fill="#6b6a65">CONCRETE WALK</text>
+          <line x1="0" y1="108" x2="360" y2="108" stroke="#1d1d1b" stroke-width="2"/>
+          <line x1="0" y1="115" x2="360" y2="115" stroke="#1d1d1b" stroke-width="1.2"/>
+          <g stroke="#3b3a36" stroke-width="1.4"><line x1="40" y1="115" x2="40" y2="200"/><line x1="110" y1="115" x2="110" y2="200"/><line x1="180" y1="115" x2="180" y2="200"/><line x1="250" y1="115" x2="250" y2="200"/><line x1="320" y1="115" x2="320" y2="200"/></g>
+          <path d="M138,120 h14 M145,113 v14" stroke="#c96442" stroke-width="2"/>
+          <text x="118" y="146" font-size="14" font-weight="700" fill="#c96442">BC 612.40</text>
+          <text x="196" y="186" font-size="11" fill="#6b6a65">PARKING</text>
+        </g>
+      </svg>
+      <div class="body">
+        <div class="kind">Read · a note changes the number</div>
+        <div class="q">What is the top of curb at this spot?</div>
+        <div class="ans right"><b>Right answer</b>612.90. Note 1 says add 6 inches, which is 0.50 ft.</div>
+        <div class="ans wrong"><b>Likely AI mistake</b>612.46 (treats 6 inches as 0.06 ft), or 612.40 (never reads the note).</div>
+      </div>
+    </div>
+
+    <!-- 3 Slope and flow -->
+    <div class="ex">
+      <svg viewBox="0 0 360 220" role="img" aria-label="Two spot elevations 40 feet apart">
+        <g font-family="Consolas, monospace" fill="#1d1d1b">
+          <line x1="0" y1="56" x2="360" y2="56" stroke="#3b3a36" stroke-width="1.6"/>
+          <line x1="0" y1="164" x2="360" y2="164" stroke="#3b3a36" stroke-width="1.6"/>
+          <text x="12" y="48" font-size="11" fill="#6b6a65">EDGE OF PAVEMENT</text>
+          <path d="M60,104 h14 M67,97 v14" stroke="#c96442" stroke-width="2"/>
+          <text x="40" y="92" font-size="14" font-weight="700" fill="#c96442">5412.50</text>
+          <path d="M286,104 h14 M293,97 v14" stroke="#c96442" stroke-width="2"/>
+          <text x="262" y="92" font-size="14" font-weight="700" fill="#c96442">5410.00</text>
+          <line x1="67" y1="138" x2="293" y2="138" stroke="#1d1d1b" stroke-width="1" marker-start="url(#tick)" marker-end="url(#tick)"/>
+          <line x1="67" y1="116" x2="67" y2="146" stroke="#1d1d1b" stroke-width=".8"/><line x1="293" y1="116" x2="293" y2="146" stroke="#1d1d1b" stroke-width=".8"/>
+          <rect x="152" y="130" width="56" height="16" fill="#fdfdfb"/><text x="157" y="142" font-size="12">40'-0"</text>
+          <g transform="translate(330,190)"><circle r="12" fill="none" stroke="#1d1d1b"/><path d="M0,-11 L5,6 L0,2 L-5,6 z" fill="#1d1d1b"/><text x="-4" y="-15" font-size="10">N</text></g>
+        </g>
+      </svg>
+      <div class="body">
+        <div class="kind">Grade · slope and water</div>
+        <div class="q">What is the slope between these two spots, and which way does water flow?</div>
+        <div class="ans right"><b>Right answer</b>2.50 ft fall over 40 ft = 6.25%. Water flows east, toward 5410.00.</div>
+        <div class="ans wrong"><b>Likely AI mistake</b>Gets 6.25% but sends the water the wrong way, or divides wrong and says 2.5%.</div>
+      </div>
+    </div>
+
+    <!-- 4 Ramp code -->
+    <div class="ex">
+      <svg viewBox="0 0 360 220" role="img" aria-label="Ramp plan with spot elevations and length">
+        <g font-family="Consolas, monospace" fill="#1d1d1b">
+          <rect x="16" y="70" width="44" height="64" fill="url(#dots)" stroke="#3b3a36"/>
+          <rect x="300" y="70" width="44" height="64" fill="url(#dots)" stroke="#3b3a36"/>
+          <rect x="60" y="76" width="240" height="52" fill="#fff" stroke="#1d1d1b" stroke-width="1.6"/>
+          <line x1="60" y1="70" x2="300" y2="70" stroke="#6b6a65" stroke-width="1"/><line x1="60" y1="134" x2="300" y2="134" stroke="#6b6a65" stroke-width="1"/>
+          <line x1="90" y1="102" x2="270" y2="102" stroke="#1d1d1b" stroke-width="1.4" marker-end="url(#arr)"/>
+          <text x="150" y="96" font-size="12" font-weight="700">RAMP UP</text>
+          <path d="M31,152 h14 M38,145 v14" stroke="#c96442" stroke-width="2"/><text x="18" y="176" font-size="14" font-weight="700" fill="#c96442">98.00</text>
+          <path d="M315,52 h14 M322,45 v14" stroke="#c96442" stroke-width="2"/><text x="286" y="40" font-size="14" font-weight="700" fill="#c96442">100.50</text>
+          <line x1="60" y1="196" x2="300" y2="196" stroke="#1d1d1b" marker-start="url(#tick)" marker-end="url(#tick)"/>
+          <rect x="152" y="188" width="56" height="16" fill="#fdfdfb"/><text x="157" y="200" font-size="12">24'-0"</text>
+        </g>
+      </svg>
+      <div class="body">
+        <div class="kind">Code check · accessibility</div>
+        <div class="q">Does this ramp meet the 1:12 maximum slope?</div>
+        <div class="ans right"><b>Right answer</b>No. It rises 2.50 ft in 24 ft, about 1:9.6 (10.4%). The limit is 1:12 (8.33%).</div>
+        <div class="ans wrong"><b>Likely AI mistake</b>"Yes." It sees the word RAMP and assumes it was drawn to code.</div>
+      </div>
+    </div>
+
+    <!-- 5 Cross-sheet count -->
+    <div class="ex">
+      <svg viewBox="0 0 360 220" role="img" aria-label="Planting plan with tree symbols and a plant schedule on another sheet">
+        <g font-family="Consolas, monospace" fill="#1d1d1b">
+          <text x="10" y="18" font-size="10.5" fill="#6b6a65">SHEET L-100  PLANTING PLAN</text>
+          <g fill="none" stroke="#2f7d4f" stroke-width="1.4">
+            <circle cx="30" cy="50" r="11"/><circle cx="64" cy="50" r="11"/><circle cx="98" cy="50" r="11"/><circle cx="132" cy="50" r="11"/>
+            <circle cx="30" cy="112" r="11"/><circle cx="64" cy="112" r="11"/><circle cx="98" cy="112" r="11"/>
+            <circle cx="30" cy="174" r="11"/><circle cx="64" cy="174" r="11"/><circle cx="98" cy="174" r="11"/>
+          </g>
+          <g stroke="#2f7d4f" stroke-width="1"><path d="M24,44 l12,12 M36,44 l-12,12 M58,44 l12,12 M70,44 l-12,12 M92,44 l12,12 M104,44 l-12,12 M126,44 l12,12 M138,44 l-12,12 M24,106 l12,12 M36,106 l-12,12 M58,106 l12,12 M70,106 l-12,12 M92,106 l12,12 M104,106 l-12,12 M24,168 l12,12 M36,168 l-12,12 M58,168 l12,12 M70,168 l-12,12 M92,168 l12,12 M104,168 l-12,12"/></g>
+          <text x="100" y="80" font-size="12" font-weight="700">4 QB</text><text x="116" y="116" font-size="12" font-weight="700">3 QB</text><text x="116" y="178" font-size="12" font-weight="700">3 QB</text>
+          <line x1="172" y1="8" x2="172" y2="212" stroke="#cfcac0" stroke-dasharray="4 4"/>
+          <text x="184" y="18" font-size="10.5" fill="#6b6a65">SHEET L-500  SCHEDULE</text>
+          <rect x="184" y="30" width="166" height="120" fill="#fff" stroke="#3b3a36"/>
+          <line x1="184" y1="54" x2="350" y2="54" stroke="#3b3a36"/><line x1="184" y1="86" x2="350" y2="86" stroke="#e4e1d8"/><line x1="184" y1="118" x2="350" y2="118" stroke="#e4e1d8"/>
+          <line x1="220" y1="30" x2="220" y2="150" stroke="#3b3a36"/><line x1="312" y1="30" x2="312" y2="150" stroke="#3b3a36"/>
+          <text x="190" y="47" font-size="11" font-weight="700">KEY</text><text x="226" y="47" font-size="11" font-weight="700">NAME</text><text x="318" y="47" font-size="11" font-weight="700">QTY</text>
+          <rect x="185" y="55" width="164" height="30" fill="#fff4ee"/>
+          <text x="192" y="75" font-size="12">QB</text><text x="226" y="75" font-size="12">Bur Oak</text><text x="322" y="75" font-size="13" font-weight="700" fill="#c96442">12</text>
+          <text x="192" y="107" font-size="12">AR</text><text x="226" y="107" font-size="12">Red Maple</text><text x="324" y="107" font-size="12">6</text>
+          <text x="192" y="139" font-size="12">GT</text><text x="226" y="139" font-size="12">Honeylocust</text><text x="324" y="139" font-size="12">8</text>
+        </g>
+      </svg>
+      <div class="body">
+        <div class="kind">Cross-sheet · count and compare</div>
+        <div class="q">Does the plant schedule match the planting plan for Bur Oak (QB)?</div>
+        <div class="ans right"><b>Right answer</b>No. The plan shows 10 (4 + 3 + 3); the schedule says 12. Flag it for the designer.</div>
+        <div class="ans wrong"><b>Likely AI mistake</b>"12," copied from the schedule without counting the plan.</div>
+      </div>
+    </div>
+
+    <!-- 6 Find the error -->
+    <div class="ex">
+      <svg viewBox="0 0 360 220" role="img" aria-label="Building with door and walk sloping toward it">
+        <g font-family="Consolas, monospace" fill="#1d1d1b">
+          <rect x="14" y="30" width="126" height="160" fill="url(#hatch)" stroke="#1d1d1b" stroke-width="2"/>
+          <rect x="132" y="94" width="12" height="32" fill="#fdfdfb"/>
+          <path d="M140,94 a30,30 0 0 1 0,32" fill="none" stroke="#1d1d1b" stroke-width="1"/>
+          <rect x="34" y="100" width="88" height="40" fill="#fdfdfb" stroke="#1d1d1b" stroke-width=".8"/>
+          <text x="44" y="116" font-size="11" font-weight="700">BUILDING</text><text x="40" y="132" font-size="12" font-weight="700">FFE 100.00</text>
+          <rect x="140" y="70" width="210" height="80" fill="url(#dots)" stroke="#8d887e"/>
+          <path d="M178,110 h14 M185,103 v14" stroke="#c96442" stroke-width="2"/><text x="160" y="170" font-size="14" font-weight="700" fill="#c96442">100.40</text>
+          <path d="M300,110 h14 M307,103 v14" stroke="#c96442" stroke-width="2"/><text x="282" y="170" font-size="14" font-weight="700" fill="#c96442">100.80</text>
+          <line x1="290" y1="88" x2="206" y2="88" stroke="#1d1d1b" stroke-width="1.6" marker-end="url(#arr)"/>
+          <text x="236" y="82" font-size="12" font-weight="700">2%</text>
+          <text x="150" y="62" font-size="11" fill="#6b6a65">ENTRY WALK</text>
+        </g>
+      </svg>
+      <div class="body">
+        <div class="kind">Find the error</div>
+        <div class="q">This entry has one grading problem. What is it?</div>
+        <div class="ans right"><b>Right answer</b>The walk falls toward the door, and the spot at the door (100.40) is above the floor (100.00). Rain runs into the building. It must slope away.</div>
+        <div class="ans wrong"><b>Likely AI mistake</b>"No issues; the walk is at 2%, which is acceptable." It checks the number, not the direction.</div>
+      </div>
+    </div>
+
+  </div>
+  <p style="color:var(--mute);font-size:13.5px;margin-top:14px">These six are drawn for this page. The real test uses actual construction sheets, which stay private. "Likely AI mistake" is what we expect; the pilot runs will show what the models really do.</p>
 </section>
 
 <section id="status">
@@ -179,7 +381,7 @@
 
 </main>
 
-<footer>SITEREAD to Anthropic Fellows · v2.0</footer>
+<footer>SITEREAD to Anthropic Fellows · v2.1</footer>
 
 <script>
 (function(){
