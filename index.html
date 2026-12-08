@@ -62,10 +62,10 @@
   .ex .kind{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
   .ex .q{font-weight:600;margin-bottom:10px}
   .ans{border-radius:8px;padding:8px 10px;margin-top:6px}
-  .ans.right{background:#eef7f1}
-  .ans.wrong{background:#fff4ee}
+  .ans.good{background:#eef7f1}
+  .ans.bad{background:#fff4ee}
   .ans b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
-  .ans.right b{color:var(--ok)} .ans.wrong b{color:var(--warn)}
+  .ans.good b{color:var(--ok)} .ans.bad b{color:var(--warn)}
   .flow svg{width:100%;height:auto;display:block}
   footer{max-width:1000px;margin:0 auto;padding:20px 24px 50px;color:var(--mute);font-size:13px}
 </style>
@@ -75,7 +75,7 @@
 <header>
   <h1>SITEREAD to Anthropic Fellows</h1>
   <p class="sub">Build a test of whether AI can read real site and civil drawings, written and graded by a licensed landscape architect. Use it as the project for the Anthropic Fellows Program, Reinforcement Learning workstream.</p>
-  <p class="ver">v2.1 · 8 Dec 2026</p>
+  <p class="ver">v2.2 · 8 Dec 2026</p>
 </header>
 
 <nav><div>
@@ -162,8 +162,8 @@
       <div class="body">
         <div class="kind">Read · hidden convention</div>
         <div class="q">What is the real elevation of the high point marked "HP 16.10"?</div>
-        <div class="ans right"><b>Right answer</b>5,316.10 ft. The contours show the site sits between 5,315 and 5,317, so "16.10" is shorthand for 5,316.10.</div>
-        <div class="ans wrong"><b>Likely AI mistake</b>"16.10 ft." It reads the label and ignores what the contours say.</div>
+        <div class="ans good"><b>Right answer</b>5,316.10 ft. The contours show the site sits between 5,315 and 5,317, so "16.10" is shorthand for 5,316.10.</div>
+        <div class="ans bad"><b>Likely AI mistake</b>"16.10 ft." It reads the label and ignores what the contours say.</div>
       </div>
     </div>
 
@@ -178,17 +178,17 @@
           <text x="20" y="90" font-size="11" fill="#6b6a65">CONCRETE WALK</text>
           <line x1="0" y1="108" x2="360" y2="108" stroke="#1d1d1b" stroke-width="2"/>
           <line x1="0" y1="115" x2="360" y2="115" stroke="#1d1d1b" stroke-width="1.2"/>
-          <g stroke="#3b3a36" stroke-width="1.4"><line x1="40" y1="115" x2="40" y2="200"/><line x1="110" y1="115" x2="110" y2="200"/><line x1="180" y1="115" x2="180" y2="200"/><line x1="250" y1="115" x2="250" y2="200"/><line x1="320" y1="115" x2="320" y2="200"/></g>
-          <path d="M138,120 h14 M145,113 v14" stroke="#c96442" stroke-width="2"/>
-          <text x="118" y="146" font-size="14" font-weight="700" fill="#c96442">BC 612.40</text>
-          <text x="196" y="186" font-size="11" fill="#6b6a65">PARKING</text>
+          <g stroke="#3b3a36" stroke-width="1.4"><line x1="40" y1="115" x2="40" y2="200"/><line x1="130" y1="115" x2="130" y2="200"/><line x1="220" y1="115" x2="220" y2="200"/><line x1="310" y1="115" x2="310" y2="200"/></g>
+          <path d="M168,120 h14 M175,113 v14" stroke="#c96442" stroke-width="2"/>
+          <text x="137" y="146" font-size="14" font-weight="700" fill="#c96442">BC 612.40</text>
+          <text x="236" y="186" font-size="11" fill="#6b6a65">PARKING</text>
         </g>
       </svg>
       <div class="body">
         <div class="kind">Read · a note changes the number</div>
         <div class="q">What is the top of curb at this spot?</div>
-        <div class="ans right"><b>Right answer</b>612.90. Note 1 says add 6 inches, which is 0.50 ft.</div>
-        <div class="ans wrong"><b>Likely AI mistake</b>612.46 (treats 6 inches as 0.06 ft), or 612.40 (never reads the note).</div>
+        <div class="ans good"><b>Right answer</b>612.90. Note 1 says add 6 inches, which is 0.50 ft.</div>
+        <div class="ans bad"><b>Likely AI mistake</b>612.46 (treats 6 inches as 0.06 ft), or 612.40 (never reads the note).</div>
       </div>
     </div>
 
@@ -212,8 +212,8 @@
       <div class="body">
         <div class="kind">Grade · slope and water</div>
         <div class="q">What is the slope between these two spots, and which way does water flow?</div>
-        <div class="ans right"><b>Right answer</b>2.50 ft fall over 40 ft = 6.25%. Water flows east, toward 5410.00.</div>
-        <div class="ans wrong"><b>Likely AI mistake</b>Gets 6.25% but sends the water the wrong way, or divides wrong and says 2.5%.</div>
+        <div class="ans good"><b>Right answer</b>2.50 ft fall over 40 ft = 6.25%. Water flows east, toward 5410.00.</div>
+        <div class="ans bad"><b>Likely AI mistake</b>Gets 6.25% but sends the water the wrong way, or divides wrong and says 2.5%.</div>
       </div>
     </div>
 
@@ -236,8 +236,8 @@
       <div class="body">
         <div class="kind">Code check · accessibility</div>
         <div class="q">Does this ramp meet the 1:12 maximum slope?</div>
-        <div class="ans right"><b>Right answer</b>No. It rises 2.50 ft in 24 ft, about 1:9.6 (10.4%). The limit is 1:12 (8.33%).</div>
-        <div class="ans wrong"><b>Likely AI mistake</b>"Yes." It sees the word RAMP and assumes it was drawn to code.</div>
+        <div class="ans good"><b>Right answer</b>No. It rises 2.50 ft in 24 ft, about 1:9.6 (10.4%). The limit is 1:12 (8.33%).</div>
+        <div class="ans bad"><b>Likely AI mistake</b>"Yes." It sees the word RAMP and assumes it was drawn to code.</div>
       </div>
     </div>
 
@@ -268,8 +268,8 @@
       <div class="body">
         <div class="kind">Cross-sheet · count and compare</div>
         <div class="q">Does the plant schedule match the planting plan for Bur Oak (QB)?</div>
-        <div class="ans right"><b>Right answer</b>No. The plan shows 10 (4 + 3 + 3); the schedule says 12. Flag it for the designer.</div>
-        <div class="ans wrong"><b>Likely AI mistake</b>"12," copied from the schedule without counting the plan.</div>
+        <div class="ans good"><b>Right answer</b>No. The plan shows 10 (4 + 3 + 3); the schedule says 12. Flag it for the designer.</div>
+        <div class="ans bad"><b>Likely AI mistake</b>"12," copied from the schedule without counting the plan.</div>
       </div>
     </div>
 
@@ -293,8 +293,8 @@
       <div class="body">
         <div class="kind">Find the error</div>
         <div class="q">This entry has one grading problem. What is it?</div>
-        <div class="ans right"><b>Right answer</b>The walk falls toward the door, and the spot at the door (100.40) is above the floor (100.00). Rain runs into the building. It must slope away.</div>
-        <div class="ans wrong"><b>Likely AI mistake</b>"No issues; the walk is at 2%, which is acceptable." It checks the number, not the direction.</div>
+        <div class="ans good"><b>Right answer</b>The walk falls toward the door, and the spot at the door (100.40) is above the floor (100.00). Rain runs into the building. It must slope away.</div>
+        <div class="ans bad"><b>Likely AI mistake</b>"No issues; the walk is at 2%, which is acceptable." It checks the number, not the direction.</div>
       </div>
     </div>
 
@@ -381,7 +381,7 @@
 
 </main>
 
-<footer>SITEREAD to Anthropic Fellows · v2.1</footer>
+<footer>SITEREAD to Anthropic Fellows · v2.2</footer>
 
 <script>
 (function(){
