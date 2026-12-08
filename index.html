@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fellows 2027: Plan and Tasks</title>
+<style>
+  :root{--ink:#1d1d1b;--mute:#6b6a65;--line:#e4e1d8;--bg:#faf9f5;--card:#fff;--accent:#c96442;--ok:#2f7d4f;--warn:#b5651d}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+  header{padding:48px 24px 28px;max-width:980px;margin:0 auto}
+  h1{font:600 34px/1.15 Georgia,"Times New Roman",serif;margin:0 0 10px}
+  h2{font:600 22px/1.2 Georgia,"Times New Roman",serif;margin:0 0 14px}
+  h3{font-size:16px;margin:0 0 6px}
+  .sub{color:var(--mute);margin:0}
+  .ver{font-size:12px;color:var(--mute);margin-top:8px}
+  nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+  nav div{max-width:980px;margin:0 auto;padding:0 24px;display:flex;gap:22px;overflow-x:auto}
+  nav a{color:var(--ink);text-decoration:none;padding:12px 0;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent}
+  nav a:hover{border-color:var(--accent)}
+  main{max-width:980px;margin:0 auto;padding:8px 24px 80px}
+  section{padding:34px 0;border-bottom:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .fact b{display:block;font-size:20px;margin-bottom:2px}
+  .fact span{color:var(--mute);font-size:14px}
+  .callout{background:#fff4ee;border:1px solid #f0d3c4;border-radius:10px;padding:16px 18px;margin:14px 0}
+  .callout.ok{background:#eef7f1;border-color:#cfe6d8}
+  ol.steps{padding-left:22px;margin:0}
+  ol.steps li{margin:0 0 10px}
+  .bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 18px}
+  .progress{flex:1;min-width:200px;height:10px;background:#ebe8df;border-radius:6px;overflow:hidden}
+  .progress i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:8px 14px;border-radius:8px;font-size:14px}
+  .btn.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .phase{margin:0 0 22px}
+  .phase h3{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px}
+  .phase h3 small{color:var(--mute);font-weight:400}
+  .task{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 8px}
+  .task.done{opacity:.6}
+  .task.done .t{text-decoration:line-through}
+  .box{width:18px;height:18px;border:2px solid #b9b5aa;border-radius:4px;margin-top:3px}
+  .done .box{background:var(--ok);border-color:var(--ok)}
+  .t{font-weight:600}
+  .meta{color:var(--mute);font-size:13px;margin-top:2px}
+  .desc{font-size:14px;margin-top:4px}
+  .right{text-align:right;font-size:13px;white-space:nowrap}
+  .right a{color:var(--accent);text-decoration:none;font-weight:600}
+  .overdue{color:var(--warn);font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  td,th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:13px;color:var(--mute);font-weight:600}
+  footer{max-width:980px;margin:0 auto;padding:20px 24px 50px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Anthropic Fellows, 2027</h1>
+  <p class="sub">Goal: get Dan into the Anthropic Fellows Program, Reinforcement Learning workstream, with SITEREAD as the project.</p>
+  <p class="ver">v1.0 · plan written 8 Dec 2026</p>
+</header>
+
+<nav><div>
+  <a href="#facts">The role</a>
+  <a href="#interview">Interview</a>
+  <a href="#gaps">The gaps</a>
+  <a href="#plan">Step by step</a>
+  <a href="#tasks">Tasks and files</a>
+  <a href="#team">Team</a>
+</div></nav>
+
+<main>
+
+<section id="facts">
+  <h2>The role</h2>
+  <div class="grid">
+    <div class="fact"><b>4 months</b><span>full-time research, then possible extension</span></div>
+    <div class="fact"><b>$4,615 / week</b><span>stipend plus benefits, about $80k for the 4 months</span></div>
+    <div class="fact"><b>~$15k / month</b><span>compute budget for the project</span></div>
+    <div class="fact"><b>Remote, US</b><span>shared workspace in SF is optional</span></div>
+    <div class="fact"><b>January 2027</b><span>next cohort; later starts considered</span></div>
+    <div class="fact"><b>25 to 50%</b><span>of past fellows got a full-time Anthropic offer</span></div>
+  </div>
+  <div class="callout ok">
+    <h3>Why this workstream fits</h3>
+    The Reinforcement Learning workstream lists this project type: <i>"Creating RL environments to improve Claude models at capabilities that are within your domain of expertise."</i> SITEREAD (teaching and testing AI on site and civil drawings) is exactly that. It is the bridge out of AEC: the job after the fellowship is AI research, not design.
+  </div>
+  <p><a class="btn light" href="https://job-boards.greenhouse.io/anthropic/jobs/5183051008" target="_blank" rel="noopener">Open the official posting</a></p>
+</section>
+
+<section id="interview">
+  <h2>When is the interview?</h2>
+  <p><b>There is no set date.</b> Applications are reviewed on a rolling basis. The order is:</p>
+  <ol class="steps">
+    <li><b>Application</b> through the form at the bottom of the posting (only route; mentors must not be contacted directly).</li>
+    <li><b>Assessments.</b> Expect a technical one, given the Python requirement.</li>
+    <li><b>Interviews</b>, if the assessments pass.</li>
+    <li><b>References</b>, sometimes, near the end.</li>
+  </ol>
+  <div class="callout">The January cohort starts in about four weeks, so apply this week. If January is too soon, say so in the application and ask for the next cohort; the posting allows it.</div>
+</section>
+
+<section id="gaps">
+  <h2>The gaps to close</h2>
+  <table>
+    <tr><th>Requirement in the posting</th><th>Where Dan stands</th><th>How we close it</th></tr>
+    <tr><td><b>"Must be fluent in Python"</b></td><td>Builds working tools with AI help; does not write Python by hand.</td><td>Phase 4: build the SITEREAD scorer in Python and be able to explain every line. Be honest about the level in the application.</td></tr>
+    <tr><td>"Available to work full-time" for 4 months</td><td>Employed full-time today.</td><td>Decide in Phase 1: leave, sabbatical, or a later cohort.</td></tr>
+    <tr><td>Experience evaluating large language models</td><td>SITEREAD pilot: 10 sheets, 50 questions drafted.</td><td>Phase 2: run the models, score them, publish the results.</td></tr>
+    <tr><td>Strong technical background</td><td>25 years practice, 3 Wiley books, founded a software product, shipped AI tools.</td><td>Phase 3: a research-style resume, not a design-firm one.</td></tr>
+    <tr><td>Work authorization in US, UK or Canada</td><td>US.</td><td>Done.</td></tr>
+  </table>
+</section>
+
+<section id="plan">
+  <h2>Step by step</h2>
+  <ol class="steps">
+    <li><b>Phase 1, Decide (by 10 Dec).</b> Confirm the workstream (Reinforcement Learning), how the 4 full-time months would work, and who on the team owns what.</li>
+    <li><b>Phase 2, Proof (9 to 13 Dec).</b> Dan confirms the 50 SITEREAD questions. Run Claude, GPT and Gemini on the 10 pilot sheets by hand in existing subscriptions. Score them. Write a 2-page results note. Public sheets only in anything published.</li>
+    <li><b>Phase 3, Application (submit by 15 Dec).</b> Research-style resume, a one-page SITEREAD proposal, the results note, short answers, three references lined up, start-date note.</li>
+    <li><b>Phase 4, Python (starts now, every day).</b> Write the SITEREAD scoring script in Python, with AI as a tutor, not as the author. Daily practice until the assessment.</li>
+    <li><b>Phase 5, Assessments and interviews (when invited).</b> Practice explaining SITEREAD in 2 minutes and in 20, why AI safety matters to Dan, and one research idea beyond SITEREAD.</li>
+    <li><b>Phase 6, If accepted.</b> Plan the exit from the current job, settle tool ownership in writing, set up the workspace.</li>
+  </ol>
+  <div class="callout ok"><b>Backup doors, same application season:</b> the Fellows Economics &amp; Policy workstream, a later Fellows cohort, and expert work through AI data vendors (Mercor, Scale AI, Surge AI), which feeds the same Anthropic teams.</div>
+</section>
+
+<section id="tasks">
+  <h2>Tasks and files</h2>
+  <div class="bar">
+    <div class="progress"><i id="pbar"></i></div>
+    <span id="pcount">Loading tasks</span>
+    <a class="btn" href="https://github.com/dtal314/fellows-plan/issues/new" target="_blank" rel="noopener">Add a task</a>
+    <a class="btn light" href="https://github.com/dtal314/fellows-plan/issues?q=is%3Aissue" target="_blank" rel="noopener">All tasks on GitHub</a>
+  </div>
+  <div id="tasklist"></div>
+</section>
+
+<section id="team">
+  <h2>Team</h2>
+  <table>
+    <tr><th>Who</th><th>Owns</th></tr>
+    <tr><td><b>Dan Tal</b></td><td>Applicant. SITEREAD questions and answers, Python, application, interviews.</td></tr>
+    <tr><td><b>Teammate 2</b></td><td>To be set in Phase 1.</td></tr>
+    <tr><td><b>Teammate 3</b></td><td>To be set in Phase 1.</td></tr>
+  </table>
+</section>
+
+</main>
+
+<footer>Fellows 2027 plan · v1.0</footer>
+
+<script>
+(function(){
+  var REPO = "dtal314/fellows-plan";
+  var ORDER = ["1 Decide","2 Proof","3 Application","4 Python","5 Interviews","6 If accepted"];
+  var list = document.getElementById("tasklist");
+  var today = new Date(); today.setHours(0,0,0,0);
+
+  function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function field(body,name){var m=(body||"").match(new RegExp("^"+name+":\\s*(.+)$","mi"));return m?m[1].trim():"";}
+  function firstLine(body){
+    var lines=(body||"").split(/\r?\n/).filter(function(l){return l.trim() && !/^(Owner|Due):/i.test(l);});
+    return lines.length?lines[0]:"";
+  }
+
+  fetch("https://api.github.com/repos/"+REPO+"/issues?state=all&per_page=100&sort=created&direction=asc",{headers:{"Accept":"application/vnd.github+json"}})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+  .then(function(items){
+    items = items.filter(function(i){return !i.pull_request;});
+    var groups = {};
+    items.forEach(function(i){
+      var phase = (i.labels||[]).map(function(l){return l.name;}).filter(function(n){return ORDER.indexOf(n)>=0;})[0] || "Other";
+      (groups[phase]=groups[phase]||[]).push(i);
+    });
+    var done = items.filter(function(i){return i.state==="closed";}).length;
+    document.getElementById("pcount").textContent = done+" of "+items.length+" done";
+    document.getElementById("pbar").style.width = (items.length?Math.round(done*100/items.length):0)+"%";
+    var html = "";
+    ORDER.concat(["Other"]).forEach(function(p){
+      var g = groups[p]; if(!g) return;
+      var gd = g.filter(function(i){return i.state==="closed";}).length;
+      html += '<div class="phase"><h3><span>'+esc(p.replace(/^(\d) /,"Phase $1, "))+'</span><small>'+gd+' / '+g.length+'</small></h3>';
+      g.forEach(function(i){
+        var owner = field(i.body,"Owner"), due = field(i.body,"Due");
+        var late = false;
+        if(due && i.state!=="closed"){var d=new Date(due); if(!isNaN(d) && d<today) late=true;}
+        var meta = [owner?("Owner: "+esc(owner)):"", due?('<span class="'+(late?"overdue":"")+'">Due: '+esc(due)+'</span>'):""].filter(Boolean).join(" · ");
+        html += '<div class="task'+(i.state==="closed"?" done":"")+'"><div class="box"></div><div><div class="t">'+esc(i.title)+'</div>'+
+          (meta?'<div class="meta">'+meta+'</div>':'')+
+          '<div class="desc">'+esc(firstLine(i.body))+'</div></div>'+
+          '<div class="right"><a href="'+i.html_url+'" target="_blank" rel="noopener">Open</a><br>'+i.comments+' note'+(i.comments===1?"":"s")+'</div></div>';
+      });
+      html += '</div>';
+    });
+    list.innerHTML = html;
+  })
+  .catch(function(){
+    document.getElementById("pcount").textContent = "";
+    list.innerHTML = '<p>The live task list could not load right now. <a href="https://github.com/'+REPO+'/issues?q=is%3Aissue" target="_blank" rel="noopener">Open the tasks on GitHub</a>.</p>';
+  });
+})();
+</script>
+</body>
+</html>
