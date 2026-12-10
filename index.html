@@ -67,7 +67,12 @@
   .ans b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
   .ans.good b{color:var(--ok)} .ans.bad b{color:var(--warn)}
   .flow svg{width:100%;height:auto;display:block}
-  footer{max-width:1000px;margin:0 auto;padding:20px 24px 50px;color:var(--mute);font-size:13px}
+  footer{max-width:1000px;margin:0 auto;padding:20px 24px 90px;color:var(--mute);font-size:13px}
+  nav a.ask{color:var(--accent);font-weight:600}
+  .askfab{position:fixed;right:20px;bottom:20px;z-index:10;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 18px;border-radius:26px;box-shadow:0 6px 22px rgba(0,0,0,.22);display:flex;align-items:center;gap:8px}
+  .askfab:hover{background:#b3552f}
+  .askfab svg{width:18px;height:18px;display:block}
+  h3[id]{scroll-margin-top:60px}
 </style>
 </head>
 <body>
@@ -75,7 +80,7 @@
 <header>
   <h1>SITEREAD to Anthropic Fellows</h1>
   <p class="sub">Build a test of whether AI can read real site and civil drawings, written and graded by a licensed landscape architect. Use it as the project for the Anthropic Fellows Program, Reinforcement Learning workstream.</p>
-  <p class="ver">v2.2 · 8 Dec 2026</p>
+  <p class="ver">v2.3 · 10 Dec 2026</p>
 </header>
 
 <nav><div>
@@ -88,6 +93,7 @@
   <a href="#rules">Rules</a>
   <a href="#tasks">Tasks and files</a>
   <a href="#team">Who does what</a>
+  <a class="ask" href="https://claude.ai/artifact/FAkQzbr4WmWnSMdidx2ycT" target="_blank" rel="noopener">Ask Claude</a>
 </div></nav>
 
 <main>
@@ -341,10 +347,10 @@
     <div class="card"><b class="big">January 2027</b><span>next cohort; a later start can be requested</span></div>
     <div class="card"><b class="big">25 to 50%</b><span>of past fellows got a full-time Anthropic offer</span></div>
   </div>
-  <h3 style="margin-top:20px">When is the interview?</h3>
+  <h3 id="interview" style="margin-top:20px">When is the interview?</h3>
   <p><b>No set date.</b> Applications are reviewed on a rolling basis, in this order: application form, assessments, interviews, and sometimes references. The interview comes only after the assessments pass, so the date depends on when we apply.</p>
   <div class="callout"><b>Known risk:</b> the posting says fellows must be fluent in Python and available full-time. Claude and Codex write the code for SITEREAD, but an assessment may have to be taken alone. Find out the format before applying.</div>
-  <p><a class="btn light" href="https://job-boards.greenhouse.io/anthropic/jobs/5183051008" target="_blank" rel="noopener">Open the official posting</a></p>
+  <p><a class="btn" href="https://claude.ai/artifact/FAkQzbr4WmWnSMdidx2ycT" target="_blank" rel="noopener">Ask Claude what is needed</a> <a class="btn light" href="https://job-boards.greenhouse.io/anthropic/jobs/5183051008" target="_blank" rel="noopener">Open the official posting</a></p>
 </section>
 
 <section id="rules">
@@ -381,7 +387,9 @@
 
 </main>
 
-<footer>SITEREAD to Anthropic Fellows · v2.2</footer>
+<footer>SITEREAD to Anthropic Fellows · v2.3</footer>
+
+<a class="askfab" href="https://claude.ai/artifact/FAkQzbr4WmWnSMdidx2ycT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg>Ask Claude</a>
 
 <script>
 (function(){
